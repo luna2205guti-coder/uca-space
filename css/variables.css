@@ -2,6 +2,8 @@
    UCA Space - Design System (variables)
    Fuente: archivo de Figma del equipo
    ========================================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
 :root {
   /* ----- Colores ----- */
   --color-azul-vivo: #3077E8;     /* marca, títulos, texto principal */
@@ -11,7 +13,7 @@
   --color-blanco: #FFFFFF;
 
   /* ----- Tipografía ----- */
-  --fuente-base: "Inter", system-ui, sans-serif;
+  --fuente-base: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --texto-s: 0.875rem;
   --texto-m: 1rem;
   --texto-l: 1.25rem;
@@ -29,4 +31,17 @@
   --radio-m: 16px;
   --radio-l: 24px;
   --sombra-suave: 0 2px 8px rgba(49, 52, 63, 0.12);
+}
+
+html,
+body {
+  font-family: var(--fuente-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }

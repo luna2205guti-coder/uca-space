@@ -1,3 +1,12 @@
+const btnRegresarSoporte = document.getElementById("btn-regresar-soporte");
+if (btnRegresarSoporte) {
+  btnRegresarSoporte.addEventListener("click", (e) => {
+    e.preventDefault();
+    const origen = sessionStorage.getItem("uca_space_origen");
+    window.location.href = origen === "preguntas-frecuentes.html" ? "preguntas-frecuentes.html" : "perfil.html";
+  });
+}
+
 // ===== Contactar soporte: nombre del archivo adjunto =====
 const entradaFoto = document.getElementById("foto");
 const textoFoto = document.getElementById("texto-foto");

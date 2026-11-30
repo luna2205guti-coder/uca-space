@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
   // 1. Nombre del espacio a evaluar
   const nombreEspacioEl = document.getElementById('nombre-espacio');
   const params = new URLSearchParams(window.location.search);
@@ -16,13 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnRegresar) {
     btnRegresar.addEventListener('click', () => {
-      if (origenGuardado && origenGuardado !== window.location.pathname) {
-        window.location.href = origenGuardado;
-      } else if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = 'opiniones-calificaciones.html';
-      }
+      window.location.href = 'opiniones-calificaciones.html';
     });
   }
 
@@ -118,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     actualizarSeleccionEstrellas(0);
   });
 
-  btnAceptarOpinion.addEventListener('click', cerrarModal);
+  btnAceptarOpinion.addEventListener('click', () => { cerrarModal(); window.location.href = 'opiniones-calificaciones.html'; });
 
   modalOpinion.addEventListener('click', (e) => {
     if (e.target === modalOpinion) cerrarModal();

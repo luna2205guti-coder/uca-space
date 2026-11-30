@@ -13,7 +13,7 @@
 
     body {
       margin: 0;
-      font-family: inherit;
+      font-family: var(--fuente-base);
       background: #f4f6fb;
       display: flex;
       justify-content: center;
@@ -436,7 +436,7 @@
     document.querySelectorAll('.barra-inferior-flotante .nav-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         const ruta = tab.dataset.ruta;
-        if (ruta) window.location.href = ruta;
+        if (ruta) { sessionStorage.setItem('uca_space_origen', 'galeria.html'); window.location.href = ruta; }
       });
     });
 

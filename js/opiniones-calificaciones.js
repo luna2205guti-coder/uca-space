@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
   // 1. Espacio seleccionado
   const params = new URLSearchParams(window.location.search);
   const espacioParam = params.get('espacio');
@@ -16,12 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnRegresar) {
     btnRegresar.addEventListener('click', () => {
-      if (origenGuardado && origenGuardado !== window.location.pathname) {
+      const actual = 'opiniones-calificaciones.html';
+      if (origenGuardado && origenGuardado !== actual && !window.location.pathname.endsWith('/' + origenGuardado)) {
         window.location.href = origenGuardado;
-      } else if (window.history.length > 1) {
-        window.history.back();
       } else {
-        window.location.href = 'opiniones-calificaciones.html';
+        window.location.href = 'pantalla-inicio.html';
       }
     });
   }
@@ -166,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.barra-inferior .nav-item').forEach((btn) => {
     btn.addEventListener('click', () => {
       const destino = btn.dataset.destino;
-      if (!destino) return;
+      if (!destino || destino === 'opiniones-calificaciones.html') return;
 
       document.querySelectorAll('.barra-inferior .nav-item').forEach((item) => {
         item.classList.remove('activo');

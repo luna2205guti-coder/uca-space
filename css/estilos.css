@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 /* ===== Base ===== */
 * { box-sizing: border-box; }
@@ -755,7 +755,7 @@ a { color: var(--color-azul-noche); }
   min-height: 100dvh;
   display: flex;
   justify-content: center;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--fuente-base);
   background: linear-gradient(
     180deg,
     #cbdafc 0%,

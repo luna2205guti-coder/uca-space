@@ -19,7 +19,7 @@
       background: linear-gradient(180deg, #d7def5 0%, #dee4fa 52%, #d4dbf7 100%);
       display: flex;
       justify-content: center;
-      font-family: inherit;
+      font-family: var(--fuente-base);
       color: #162e57;
     }
 
@@ -404,7 +404,7 @@
 
     <div class="barra-controles">
       <div class="chips-zonas" role="tablist" aria-label="Zonas del campus">
-        <button type="button" class="chip-zona" data-zona="biblioteca">Biblioteca</button>
+        <button type="button" class="chip-zona" data-zona="biblioteca" onclick="sessionStorage.setItem('uca_space_origen','mapadel-campus.html');window.location.href='niveles-del-crai.html'">Biblioteca</button>
         <button type="button" class="chip-zona" data-zona="cafeteria">Cafetería</button>
         <button type="button" class="chip-zona" data-zona="bosque">Bosque</button>
       </div>
@@ -743,11 +743,7 @@
       });
     });
 
-    document.getElementById('btn-ubicacion').addEventListener('click', () => {
-      escalaMapa = 1.15;
-      mapaEscena.style.transform = `scale(${escalaMapa})`;
-      subUbicacion.textContent = 'Ubicación actualizada · Campus UCA';
-    });
+
 
     document.querySelectorAll('.barra-inferior .nav-item').forEach((btn) => {
       btn.addEventListener('click', () => {
