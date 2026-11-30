@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -282,7 +282,7 @@
       <h2 id="titulo-sector" class="subtitulo-sector">Área de descanso</h2>
 
       <div class="marco-principal">
-        <img id="foto-principal" src="../img/galeria-descanso-principal.jpg" alt="">
+        <img id="foto-principal" src="../img/foto-bosque1.jpg" alt="">
       </div>
 
       <div id="grid-vistas" class="grid-vistas" role="group" aria-label="Vistas del sector"></div>
@@ -308,7 +308,7 @@
         <span>Inicio</span>
       </button>
 
-      <button type="button" class="nav-tab" data-ruta="mapa.html">
+      <button type="button" class="nav-tab" data-ruta="mapadel-campus.html">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
           <line x1="9" y1="3" x2="9" y2="18"></line>
@@ -317,14 +317,14 @@
         <span>Mapa</span>
       </button>
 
-      <button type="button" class="nav-tab" data-ruta="">
+      <button type="button" class="nav-tab" data-ruta="opiniones-calificaciones.html">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path>
         </svg>
         <span>Guardados</span>
       </button>
 
-      <button type="button" class="nav-tab" data-ruta="">
+      <button type="button" class="nav-tab" data-ruta="perfil.html">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="8" r="4"></circle>
           <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"></path>
@@ -336,52 +336,47 @@
   </main>
 
   <script>
-    const RUTAS_GALERIA = {
-      volverEspacio: 'detalle.html',
-      inicio: 'pantalla-inicio.html'
-    };
-
     const sectores = [
       {
         nombre: 'Área de descanso',
-        principal: '../img/galeria-descanso-principal.jpg',
+        principal: '../img/foto-bosque1.jpg',
         vistas: [
-          { etiqueta: 'Vista 1', img: '../img/galeria-descanso-1.jpg' },
-          { etiqueta: 'Vista 2', img: '../img/galeria-descanso-2.jpg' },
-          { etiqueta: 'Vista 3', img: '../img/galeria-descanso-3.jpg' }
+          { etiqueta: 'Vista 1', img: '../img/foto-bosque1.jpg' },
+          { etiqueta: 'Vista 2', img: '../img/foto-bosque2.jpg' },
+          { etiqueta: 'Vista 3', img: '../img/foto-bosque3.jpg' }
         ]
       },
       {
         nombre: 'Zona de estudio',
-        principal: '../img/galeria-estudio-principal.jpg',
+        principal: '../img/foto-bosque4.jpg',
         vistas: [
-          { etiqueta: 'Vista 1', img: '../img/galeria-estudio-1.jpg' },
-          { etiqueta: 'Vista 2', img: '../img/galeria-estudio-2.jpg' },
-          { etiqueta: 'Vista 3', img: '../img/galeria-estudio-3.jpg' }
+          { etiqueta: 'Vista 1', img: '../img/foto-bosque4.jpg' },
+          { etiqueta: 'Vista 2', img: '../img/foto-bosque5.jpg' },
+          { etiqueta: 'Vista 3', img: '../img/foto-bosque6.jpg' }
         ]
       },
       {
         nombre: 'Bosque UCA',
-        principal: '../img/galeria-bosque-principal.jpg',
+        principal: '../img/foto-bosque2.jpg',
         vistas: [
-          { etiqueta: 'Vista 1', img: '../img/galeria-bosque-1.jpg' },
-          { etiqueta: 'Vista 2', img: '../img/galeria-bosque-2.jpg' },
-          { etiqueta: 'Vista 3', img: '../img/galeria-bosque-3.jpg' }
+          { etiqueta: 'Vista 1', img: '../img/foto-bosque2.jpg' },
+          { etiqueta: 'Vista 2', img: '../img/foto-bosque4.jpg' },
+          { etiqueta: 'Vista 3', img: '../img/foto-bosque6.jpg' }
         ]
       },
       {
         nombre: 'Cafetería',
-        principal: '../img/galeria-cafeteria-principal.jpg',
+        principal: '../img/imagen-filtrarespacios.jpeg',
         vistas: [
-          { etiqueta: 'Vista 1', img: '../img/galeria-cafeteria-1.jpg' },
-          { etiqueta: 'Vista 2', img: '../img/galeria-cafeteria-2.jpg' },
-          { etiqueta: 'Vista 3', img: '../img/galeria-cafeteria-3.jpg' }
+          { etiqueta: 'Vista 1', img: '../img/imagen-filtrarespacios.jpeg' },
+          { etiqueta: 'Vista 2', img: '../img/foto-inicioucaspace.jpg' },
+          { etiqueta: 'Vista 3', img: '../img/foto-bosque3.jpg' }
         ]
       }
     ];
 
     let sectorActual = 0;
-    let vistaActiva = -1;
+    let vistaActiva = 0;
 
     const tituloSectorEl = document.getElementById('titulo-sector');
     const fotoPrincipalEl = document.getElementById('foto-principal');
@@ -395,7 +390,7 @@
       const sector = sectores[sectorActual];
       tituloSectorEl.textContent = sector.nombre;
       fotoPrincipalEl.src = vistaActiva === -1 ? sector.principal : sector.vistas[vistaActiva].img;
-      fotoPrincipalEl.alt = '';
+      fotoPrincipalEl.alt = sector.nombre;
 
       gridVistasEl.innerHTML = '';
       sector.vistas.forEach((vista, idx) => {
@@ -403,4 +398,49 @@
         btn.type = 'button';
         btn.className = 'item-vista' + (idx === vistaActiva ? ' activa' : '');
         btn.innerHTML = `
-          <div class="thumb-vista">
+          <div class="thumb-vista"><img src="${vista.img}" alt="${vista.etiqueta}"></div>
+          <span class="etiqueta-vista">${vista.etiqueta}</span>
+        `;
+        btn.addEventListener('click', () => {
+          vistaActiva = idx;
+          renderGaleria();
+        });
+        gridVistasEl.appendChild(btn);
+      });
+
+      puntosSectoresEl.innerHTML = '';
+      sectores.forEach((sec, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'punto-sector' + (idx === sectorActual ? ' activo' : '');
+        dot.setAttribute('aria-label', sec.nombre);
+        dot.addEventListener('click', () => {
+          sectorActual = idx;
+          vistaActiva = 0;
+          renderGaleria();
+        });
+        puntosSectoresEl.appendChild(dot);
+      });
+
+      textoSectoresEl.textContent = `${sectorActual + 1} de ${sectores.length} sectores`;
+    }
+
+    btnRegresar.addEventListener('click', () => {
+      window.location.href = 'detallesde-espacio.html';
+    });
+
+    btnVolverEspacio.addEventListener('click', () => {
+      window.location.href = 'detallesde-espacio.html';
+    });
+
+    document.querySelectorAll('.barra-inferior-flotante .nav-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const ruta = tab.dataset.ruta;
+        if (ruta) window.location.href = ruta;
+      });
+    });
+
+    renderGaleria();
+  </script>
+</body>
+</html>

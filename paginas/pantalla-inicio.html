@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -110,8 +110,8 @@
     }
       
 
-  Selector Specificity: (0, 2, 1)
-    .foto-bosque1.img: {
+  /* imagen destacada */
+    .foto-destacada img {
 
       width: 100%;
       height: 100%;
@@ -296,22 +296,22 @@
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
-      <input type="search" id="input-busqueda" placeholder="Buscar un espacio..." aria-label="Buscar un espacio">
+      <input type="search" id="input-busqueda" placeholder="Buscar un espacio..." aria-label="Buscar un espacio" onclick="window.location.href='quenecesita-saber.html'" readonly style="cursor: pointer;">
     </div>
 
     <!-- Fotografía del campus -->
     <div class="foto-destacada">
-      <img src="../img/mesas-1.jpg" alt="">
+      <img src="../img/foto-bosque1.jpg" alt="Espacios verdes del campus UCA" style="cursor: pointer;" onclick="window.location.href='mapadel-campus.html'">
     </div>
 
     <!-- Espacio sugerido -->
     <section class="bloque-seccion">
       <div class="fila-titulo-seccion">
         <h2 class="titulo-seccion">Espacio sugerido</h2>
-        <a href="resultados.html" class="enlace-ver-todos">Ver todos</a>
+        <a href="resultados-espacios.html" class="enlace-ver-todos">Ver todos</a>
       </div>
 
-      <a href="resultados.html" id="tarjeta-sugerido" class="tarjeta-sugerido">
+      <a href="detallesde-espacio.html" id="tarjeta-sugerido" class="tarjeta-sugerido">
         <h3 id="sugerido-codigo" class="codigo-espacio">M5</h3>
         <span id="sugerido-estado" class="badge-libre">Libre</span>
         <p id="sugerido-detalle" class="detalle-espacio">Bosque · 130 m</p>
@@ -382,31 +382,64 @@
     const sugeridoCodigo = document.getElementById('sugerido-codigo');
     const sugeridoDetalle = document.getElementById('sugerido-detalle');
 
-    // Cambiar el espacio sugerido al tocar una zona
+    // Cargar inicial del usuario si inició sesión
+    const usuarioGuardado = JSON.parse(localStorage.getItem('uca_space_usuario') || 'null');
+    const avatarEl = document.querySelector('.avatar-usuario');
+    if (usuarioGuardado && usuarioGuardado.nombre && avatarEl) {
+      avatarEl.textContent = usuarioGuardado.nombre.trim().charAt(0).toUpperCase();
+    }
+
+    // Mostrar espacio ocupado actualmente si el usuario presionó "Me siento aquí"
+    const asientoActual = JSON.parse(localStorage.getItem('uca_space_asiento_actual') || 'null');
+    if (asientoActual && asientoActual.codigo) {
+      const encabezado = document.querySelector('.encabezado-inicio');
+      if (encabezado) {
+        const aviso = document.createElement('div');
+        aviso.style.cssText = 'margin-top:10px;background:#ffffff;border:1.5px solid #2b4c8c;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#0f2a5c;font-weight:600;';
+        aviso.innerHTML = `<span>🪑 Estás en: <strong>${asientoActual.codigo}</strong> (${asientoActual.zona || 'Campus'})</span><div style="display:flex;gap:8px;"><a href="detallesde-espacio.html" style="color:#2563eb;text-decoration:none;font-weight:700;">Ver</a><button type="button" id="btn-liberar-asiento" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700;cursor:pointer;">Salir</button></div>`;
+        encabezado.appendChild(aviso);
+        document.getElementById('btn-liberar-asiento').addEventListener('click', () => {
+          localStorage.removeItem('uca_space_asiento_actual');
+          aviso.remove();
+        });
+      }
+    }
+
+    // Conectar tarjetas de zona según esquema
+    const RUTAS_ZONAS = {
+      'Biblioteca': 'niveles-del-crai.html',
+      'Cafetería': 'resultados-espacios.html',
+      'Bosque': 'galeria.html'
+    };
+
     tarjetasZonas.forEach((btn) => {
       btn.addEventListener('click', () => {
-        tarjetasZonas.forEach((z) => z.classList.remove('activa'));
-        btn.classList.add('activa');
-
         const zona = btn.dataset.zona;
-        const codigo = btn.dataset.codigo;
-        const distancia = btn.dataset.distancia;
-
-        sugeridoCodigo.textContent = codigo;
-        sugeridoDetalle.textContent = `${zona} · ${distancia}`;
+        if (zona === 'Cafetería') {
+          sessionStorage.setItem('ucaSpaceZona', 'Cafetería');
+        }
+        const destino = RUTAS_ZONAS[zona];
+        if (destino) {
+          window.location.href = destino;
+        }
       });
     });
 
-    // Filtrar zonas al escribir en el buscador
-    inputBusqueda.addEventListener('input', () => {
-      const texto = inputBusqueda.value.trim().toLowerCase();
-      tarjetasZonas.forEach((btn) => {
-        const nombre = btn.dataset.zona.toLowerCase();
-        const codigo = btn.dataset.codigo.toLowerCase();
-        const coincide = nombre.includes(texto) || codigo.includes(texto);
-        btn.style.display = coincide ? 'flex' : 'none';
+    const tarjetaSugerido = document.getElementById('tarjeta-sugerido');
+    if (tarjetaSugerido) {
+      tarjetaSugerido.addEventListener('click', () => {
+        sessionStorage.setItem('ucaSpaceSeleccionado', JSON.stringify({
+          codigo: 'M5',
+          estado: 'Libre',
+          zona: 'Bosque',
+          distancia: 130,
+          capacidad: '4 personas',
+          material: 'Madera',
+          ambiente: 'Aire libre con sombra',
+          foto: '../img/foto-bosque1.jpg'
+        }));
       });
-    });
+    }
 
     // Conectar pantallas de la barra inferior (cambia null por el nombre del archivo cuando lo tengas)
     const RUTAS_NAV = {

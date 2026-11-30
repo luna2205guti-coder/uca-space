@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UCA Space</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(165deg, #0d2a5c 0%, #1d3d7a 60%, #3077E8 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: var(--fuente-base);
+    }
+
+    .pantalla-logo {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 28px;
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .logo-marca {
+      width: 150px;
+      height: auto;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.25));
+      animation: entradaLogo 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .marca-titulo {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .marca-subtitulo {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .marca-hint {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+    }
+
+    @keyframes entradaLogo {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main
+    id="pantalla-logo"
+    class="pantalla-logo"
+    role="button"
+    tabindex="0"
+    aria-label="Continuar a bienvenida de UCA Space"
+  >
+    <img class="logo-marca" src="../img/logo-uca-space.svg" alt="Logo de UCA Space">
+    <h1 class="marca-titulo">UCA Space</h1>
+    <p class="marca-subtitulo">Tu espacio ideal dentro del campus</p>
+    <span class="marca-hint">Toca para continuar</span>
+  </main>
+
+  <script>
+    const SIGUIENTE_PANTALLA = 'inicio.html';
+    const TIEMPO_ESPERA_MS = 1800;
+    let navegando = false;
+
+    function irAInicio() {
+      if (navegando) return;
+      navegando = true;
+      window.location.href = SIGUIENTE_PANTALLA;
+    }
+
+    const pantalla = document.getElementById('pantalla-logo');
+    pantalla.addEventListener('click', irAInicio);
+    pantalla.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        irAInicio();
+      }
+    });
+
+    const temporizador = setTimeout(irAInicio, TIEMPO_ESPERA_MS);
+    window.addEventListener('pagehide', () => clearTimeout(temporizador));
+  </script>
+</body>
+</html>

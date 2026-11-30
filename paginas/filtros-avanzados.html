@@ -625,7 +625,7 @@
       window.location.href = RUTA_RESULTADOS;
     });
 
-    btnRegresar.addEventListener('click', () => {
+    btnRegresar.addEventListener('click', () => { window.location.href = 'quenecesita-saber.html'; return;
       if (window.history.length > 1) {
         window.history.back();
       } else {

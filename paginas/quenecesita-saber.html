@@ -265,7 +265,9 @@
       >
     </div>
 
-    <!-- Tarjetas de actividades -->
+    <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
+      <a href="filtros-avanzados.html" style="font-size: 13px; font-weight: 700; color: #364B7A; text-decoration: none; background: #ffffff; border: 1.5px solid #2b457a; border-radius: 999px; padding: 7px 14px;">Filtros avanzados</a>
+    </div>
     <section class="lista-actividades" aria-label="Actividades disponibles">
 
       <button type="button" class="tarjeta-actividad" data-actividad="Descansar" data-keywords="descansar pausa dormir relajar tranquilidad">
@@ -398,7 +400,7 @@
       window.location.href = RUTAS_ACTIVIDADES.resultados;
     }
 
-    btnRegresar.addEventListener('click', () => {
+    btnRegresar.addEventListener('click', () => { window.location.href = 'pantalla-inicio.html'; return;
       if (window.history.length > 1) {
         window.history.back();
       } else if (RUTAS_ACTIVIDADES.volver) {
@@ -425,7 +427,7 @@
 
     inputBuscar.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
-        irAResultados(null, inputBuscar.value.trim());
+        irAResultados(null, inputBuscar.value.trim()); window.location.href = 'filtros-avanzados.html';
       }
     });
 

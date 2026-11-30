@@ -268,7 +268,7 @@
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-      <h1 class="titulo-filtrar">Filtrar espacios</h1>
+      <h1 class="titulo-filtrar" style="cursor: pointer;" onclick="window.location.href='resultados-espacios.html'">Filtrar espacios</h1>
     </header>
 
     <!-- Fotografía superior -->
@@ -359,8 +359,8 @@
 
   <script>
     const RUTAS_FILTRAR = {
-      volver: 'bienvenido.html',
-      resultados: 'resultados.html'
+      volver: 'resultados-espacios.html',
+      resultados: 'resultados-espacios.html'
     };
 
     const btnRegresar = document.getElementById('btn-regresar');
@@ -400,7 +400,7 @@
       cuadroCaracteristicas.classList.toggle('oculto', estaAbierto);
     });
 
-    btnRegresar.addEventListener('click', () => {
+    btnRegresar.addEventListener('click', () => { window.location.href = 'resultados-espacios.html'; return;
       const origen = sessionStorage.getItem('uca_space_origen');
       if (origen && origen !== window.location.href) {
         window.location.href = origen;

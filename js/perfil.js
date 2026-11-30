@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
           textoPrimario: 'Ver en mapa',
           onConfirmar: () => {
             sessionStorage.setItem('uca_space_origen', 'perfil.html');
-            window.location.href = 'mapa.html';
+            window.location.href = 'mapadel-campus.html';
           }
         });
       } else if (tipo === 'opiniones') {
@@ -125,9 +125,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 4. Opciones de Cuenta y ayuda conectadas a sus respectivas pantallas
   const rutasCuentaAyuda = {
-    contrasena: 'nueva-contrasena.html',
+    contrasena: 'nueva-contraseña.html',
     faq: 'preguntas-frecuentes.html',
-    soporte: 'soporte.html',
+    soporte: 'contactar-soporte.html',
     privacidad: 'privacidad-condiciones.html'
   };
 
@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
       peligro: true,
       onConfirmar: () => {
         sessionStorage.clear();
-        window.location.href = 'inicio-sesion.html';
+        window.location.href = 'verificacion.html';
       }
     });
   });

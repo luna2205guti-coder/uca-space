@@ -18,6 +18,6 @@ if (formulario) {
     evento.preventDefault();
     const boton = formulario.querySelector(".soporte__boton");
     boton.textContent = "Mensaje enviado ✓";
-    boton.disabled = true;
+    boton.disabled = true; setTimeout(() => { window.location.href = "perfil.html"; }, 600);
   });
 }

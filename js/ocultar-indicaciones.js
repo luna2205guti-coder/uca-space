@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Navegación hacia atrás o hacia el mapa del campus
   if (btnRegresar) {
-    btnRegresar.addEventListener('click', () => {
+    btnRegresar.addEventListener('click', () => { window.location.href = 'detallesde-espacio.html'; return;
       if (window.history.length > 1) {
         window.history.back();
       } else {

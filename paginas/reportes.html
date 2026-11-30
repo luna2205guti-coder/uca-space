@@ -278,7 +278,7 @@
   <main class="pantalla-tarjeta">
     <section class="tarjeta-espacio" aria-label="Reportes de daños y derrames">
       <div class="marco-foto">
-        <img id="foto-reporte" src="../img/reportes-1.jpg" alt="">
+        <img id="foto-reporte" src="../img/foto-bosque2.jpg" alt="Espacios del campus UCA">
       </div>
 
       <div class="panel-inferior">
@@ -405,7 +405,7 @@
       inputFotos.value = '';
     });
 
-    btnAbrirReporte.addEventListener('click', () => {
+    btnAbrirReporte.addEventListener('click', () => { window.location.href = 'rutadelcampus.html'; return;
       estadoReporte.textContent = '';
       modalReporte.classList.add('activa');
     });

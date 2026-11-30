@@ -1,55 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Botón regresar
+  // 1. Botón regresar -> detallesde-espacio.html
   const btnRegresar = document.getElementById('btn-regresar');
-  const origenGuardado = sessionStorage.getItem('uca_space_origen');
-
   if (btnRegresar) {
     btnRegresar.addEventListener('click', () => {
-      if (origenGuardado && origenGuardado !== window.location.pathname) {
-        window.location.href = origenGuardado;
-      } else if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        window.location.href = 'opiniones-calificaciones.html';
-      }
+      window.location.href = 'detallesde-espacio.html';
     });
   }
 
-  // 2. Adjuntar fotografía opcional y vista previa
+  // 2. Adjuntar fotografía opcional
   const inputFoto = document.getElementById('input-foto');
   const cajaAdjuntar = document.getElementById('caja-adjuntar-foto');
   const textoAdjuntar = document.getElementById('texto-adjuntar-foto');
   const ayudaFoto = document.getElementById('ayuda-adjuntar-foto');
- 
+
   let fotoAdjunta = false;
 
-  cajaAdjuntar.addEventListener('click', () => {
-    inputFoto.click();
-  });
+  if (cajaAdjuntar && inputFoto) {
+    cajaAdjuntar.addEventListener('click', () => {
+      inputFoto.click();
+    });
 
-  inputFoto.addEventListener('change', () => 
-    const archivo = inputFoto.files && inputFoto.files[0];
-    if (!archivo) return;
-
-   {
+    inputFoto.addEventListener('change', () => {
+      const archivo = inputFoto.files && inputFoto.files[0];
+      if (!archivo) return;
       fotoAdjunta = true;
-    textoAdjuntar.textContent = archivo.name;
-    ayudaFoto.textContent = 'Imagen lista para enviar';
-  });
-    };
-    lector.readAsDataURL(archivo);
-  );
+      if (textoAdjuntar) textoAdjuntar.textContent = archivo.name;
+      if (ayudaFoto) ayudaFoto.textContent = 'Imagen lista para enviar';
+    });
+  }
 
-  btnQuitarFoto.addEventListener('click', () => {
-    inputFoto.value = '';
-    fotoBase64 = '';
-    imgPrevia.src = '';
-    vistaPrevia.hidden = true;
-    textoAdjuntar.textContent = 'Toca para adjuntar una imagen';
-    ayudaFoto.textContent = 'Toca para adjuntar una imagen';
-  });
-
-  // 3. Envío y validación del formulario
+  // 3. Envío y validación del formulario -> detallesde-espacio.html
   const formReporte = document.getElementById('form-reporte');
   const selectEspacio = document.getElementById('select-espacio');
   const selectProblema = document.getElementById('select-problema');
@@ -59,80 +39,71 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalTexto = document.getElementById('modal-reporte-texto');
   const btnCerrarModal = document.getElementById('btn-cerrar-modal');
 
-  function cerrarModal() {
-    modalReporte.classList.remove('abierto');
-    modalReporte.setAttribute('aria-hidden', 'true');
+  function irADetalle() {
+    window.location.href = 'detallesde-espacio.html';
   }
 
-  formReporte.addEventListener('submit', (e) => {
-    e.preventDefault();
-    mensajeError.textContent = '';
+  if (formReporte) {
+    formReporte.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (mensajeError) mensajeError.textContent = '';
 
-    if (!selectEspacio.value) {
-      mensajeError.textContent = 'Selecciona un espacio relacionado.';
-      selectEspacio.focus();
-      return;
-    }
+      if (!selectEspacio.value) {
+        if (mensajeError) mensajeError.textContent = 'Selecciona un espacio relacionado.';
+        selectEspacio.focus();
+        return;
+      }
 
-    if (!selectProblema.value) {
-      mensajeError.textContent = 'Selecciona un tipo de problema.';
-      selectProblema.focus();
-      return;
-    }
+      if (!selectProblema.value) {
+        if (mensajeError) mensajeError.textContent = 'Selecciona un tipo de problema.';
+        selectProblema.focus();
+        return;
+      }
 
-    if (!textareaDesc.value.trim()) {
-      mensajeError.textContent = 'Escribe una breve descripción del problema.';
-      textareaDesc.focus();
-      return;
-    }
+      if (!textareaDesc.value.trim()) {
+        if (mensajeError) mensajeError.textContent = 'Escribe una breve descripción del problema.';
+        textareaDesc.focus();
+        return;
+      }
 
-    const reportesGuardados = JSON.parse(localStorage.getItem('uca_space_reportes') || '[]');
-    const textoEspacio = selectEspacio.options[selectEspacio.selectedIndex].text;
+      const reportesGuardados = JSON.parse(localStorage.getItem('uca_space_reportes') || '[]');
+      const textoEspacio = selectEspacio.options[selectEspacio.selectedIndex].text;
 
-    reportesGuardados.unshift({
-      id: Date.now(),
-      espacio: textoEspacio,
-      tipoProblema: selectProblema.value,
-      descripcion: textareaDesc.value.trim(),
-      tieneFoto: Boolean(fotoBase64),
-      fecha: new Date().toISOString()
+      reportesGuardados.unshift({
+        id: Date.now(),
+        espacio: textoEspacio,
+        tipoProblema: selectProblema.value,
+        descripcion: textareaDesc.value.trim(),
+        tieneFoto: fotoAdjunta,
+        fecha: new Date().toISOString()
+      });
+      localStorage.setItem('uca_space_reportes', JSON.stringify(reportesGuardados));
+
+      if (modalTexto && modalReporte) {
+        modalTexto.textContent = `Tu reporte sobre "${selectProblema.value}" en ${textoEspacio} fue registrado.`;
+        modalReporte.classList.add('abierto');
+        modalReporte.setAttribute('aria-hidden', 'false');
+      } else {
+        irADetalle();
+      }
     });
-    localStorage.setItem('uca_space_reportes', JSON.stringify(reportesGuardados));
+  }
 
-    modalTexto.textContent = `Tu reporte sobre "${selectProblema.value}" en ${textoEspacio} fue registrado.`;
-    modalReporte.classList.add('abierto');
-    modalReporte.setAttribute('aria-hidden', 'false');
+  if (btnCerrarModal) {
+    btnCerrarModal.addEventListener('click', irADetalle);
+  }
 
-    formReporte.reset();
-    btnQuitarFoto.click();
-  });
-
-  btnCerrarModal.addEventListener('click', cerrarModal);
-
-  modalReporte.addEventListener('click', (e) => {
-    if (e.target === modalReporte) cerrarModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modalReporte.classList.contains('abierto')) {
-      cerrarModal();
-    }
-  });
+  if (modalReporte) {
+    modalReporte.addEventListener('click', (e) => {
+      if (e.target === modalReporte) irADetalle();
+    });
+  }
 
   // 4. Barra inferior
   document.querySelectorAll('.barra-inferior .nav-item').forEach((btn) => {
     btn.addEventListener('click', () => {
       const destino = btn.dataset.destino;
       if (!destino) return;
-
-      document.querySelectorAll('.barra-inferior .nav-item').forEach((item) => {
-        item.classList.remove('activo');
-        item.removeAttribute('aria-current');
-      });
-      btn.classList.add('activo');
-      btn.setAttribute('aria-current', 'page');
-
-      sessionStorage.setItem('uca_space_origen', 'reportar-problema.html');
       window.location.href = destino;
     });
   });

@@ -12,7 +12,7 @@
 
     <!-- Barra superior: Regresar -->
     <header style="display: flex; justify-content: flex-start; align-items: center; width: 100%; max-width: 100%; margin: 0 0 36px 0; padding: 0; text-align: left;">
-      <a href="iniciar-sesion.html" aria-label="Regresar" style="display: inline-flex; align-items: center; justify-content: flex-start; width: auto; margin: 0; color: #0f2a5c; text-decoration: none; gap: 8px;">
+      <a href="verificacion-estudiantil.html" aria-label="Regresar" style="display: inline-flex; align-items: center; justify-content: flex-start; width: auto; margin: 0; color: #0f2a5c; text-decoration: none; gap: 8px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f2a5c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
@@ -21,7 +21,7 @@
     </header>
 
     <!-- Formulario de registro -->
-    <form id="form-registro" action="iniciar-sesion.html" style="display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 380px; margin: 0 auto;">
+    <form id="form-registro" action="mesaslibres.html" style="display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 380px; margin: 0 auto;">
 
       <p style="color: #364B7A; font-size: 14px; font-weight: 500; margin: 0 0 4px 0; text-align: left;">
         Regístrate con tu correo institucional
@@ -122,6 +122,8 @@
         return;
       }
 
+      const nombre = document.getElementById('nombre-completo').value.trim();
+      localStorage.setItem('uca_space_usuario', JSON.stringify({ nombre, correo }));
       msgRegistro.textContent = '';
     });
   </script>

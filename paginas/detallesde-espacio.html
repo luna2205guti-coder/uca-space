@@ -6,35 +6,269 @@
   <title>Detalle del espacio - UCA Space</title>
   <link rel="stylesheet" href="../css/variables.css">
   <link rel="stylesheet" href="../css/estilos.css">
-  <link rel="stylesheet" href="../css/detalle.css">
+  <style>
+    body {
+      margin: 0;
+      background: #f4f6fb;
+      display: flex;
+      justify-content: center;
+      font-family: var(--fuente-base);
+    }
+
+    .app.detalle {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      padding: 20px 18px 36px;
+      background: linear-gradient(160deg, #f3f5fc 0%, #e6ecfb 55%, #cdddf9 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-sizing: border-box;
+    }
+
+    .detalle__cabecera {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .detalle__cabecera a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+    }
+
+    .detalle__cabecera h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f2a5c;
+      flex: 1;
+    }
+
+    .btn-favorito {
+      border: 1.5px solid #2b4c8c;
+      background: #ffffff;
+      color: #0f2a5c;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-favorito.activo {
+      background: #0f2a5c;
+      color: #ffffff;
+    }
+
+    .detalle__foto {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 20px rgba(15, 42, 92, 0.1);
+      margin: 0;
+    }
+
+    .detalle__titulo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .detalle__titulo h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f2a5c;
+    }
+
+    .estado {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .estado--libre {
+      background: #d1fae5;
+      color: #15803d;
+    }
+
+    .estado--ocupado {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .datos {
+      margin: 0;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 16px rgba(15, 42, 92, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .datos__fila {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+
+    .datos__fila:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .datos__fila dt {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .datos__fila dd {
+      margin: 0;
+      color: #0f2a5c;
+      font-weight: 700;
+    }
+
+    .acciones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .acciones__boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: #364B7A;
+      color: #ffffff;
+      border: 1.5px solid #364B7A;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .acciones__boton--borde {
+      background: #ffffff;
+      color: #0f2a5c;
+      border: 1.5px solid #2b4c8c;
+    }
+
+    .acciones__boton--ancho {
+      width: 100%;
+      background: #0f2a5c;
+      border-color: #0f2a5c;
+    }
+
+    .acciones__boton:disabled {
+      opacity: 0.75;
+      cursor: default;
+    }
+
+    .detalle__subtitulo {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f2a5c;
+    }
+
+    .reporte {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #1e293b;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(15, 42, 92, 0.05);
+    }
+
+    .contador {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contador__boton {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f2a5c;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .boton-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #364B7A;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <main class="app detalle">
 
     <header class="detalle__cabecera">
-      <a href="resultados.html" aria-label="Volver">
-        <img src="../img/icono-atras.png" alt="" width="24" height="24">
+      <a href="resultados-espacios.html" aria-label="Volver">
+        <img src="../img/icono-atras.png" alt="" width="20" height="20">
       </a>
       <h1>Detalle del espacio</h1>
+      <button type="button" id="btn-favorito" class="btn-favorito" aria-pressed="false">☆ Guardar</button>
     </header>
 
-    <img class="detalle__foto" src="../img/mesa-b5.jpg" alt="Mesa B5 en la biblioteca">
+    <img id="detalle-foto" class="detalle__foto" src="../img/foto-bosque1.jpg" alt="Espacio de estudio en UCA">
 
     <div class="detalle__titulo">
-      <h2>Mesa B5</h2>
-      <span class="estado estado--libre">Libre</span>
+      <h2 id="detalle-nombre">Mesa B5</h2>
+      <span class="estado estado--libre" id="detalle-estado">Libre</span>
     </div>
 
     <dl class="datos">
-      <div class="datos__fila"><dt>Ubicación</dt><dd>Biblioteca</dd></div>
-      <div class="datos__fila"><dt>Capacidad</dt><dd>6 personas</dd></div>
-      <div class="datos__fila"><dt>Material</dt><dd>Madera</dd></div>
-      <div class="datos__fila"><dt>Ambiente</dt><dd>Techada</dd></div>
+      <div class="datos__fila"><dt>Ubicación</dt><dd id="detalle-ubicacion">Biblioteca</dd></div>
+      <div class="datos__fila"><dt>Capacidad</dt><dd id="detalle-capacidad">6 personas</dd></div>
+      <div class="datos__fila"><dt>Material</dt><dd id="detalle-material">Madera</dd></div>
+      <div class="datos__fila"><dt>Ambiente</dt><dd id="detalle-ambiente">Techada</dd></div>
     </dl>
 
     <div class="acciones">
-      <a class="acciones__boton acciones__boton--borde" href="mapa.html">Ver en el mapa</a>
-      <a class="acciones__boton" href="como-llegar.html">Cómo llegar</a>
+      <a class="acciones__boton acciones__boton--borde" href="mapadel-campus.html">Ver en el mapa</a>
+      <a class="acciones__boton" href="ocultar-indicaciones.html">Cómo llegar</a>
     </div>
 
     <button class="acciones__boton acciones__boton--ancho" type="button" id="boton-aqui">Me siento aquí</button>
@@ -52,15 +286,75 @@
 
     <div class="reporte">
       <span>La mesa está dañada o mojada</span>
-      <button class="boton-mini" type="button" id="boton-reportar">Reportar</button>
+      <a class="boton-mini" href="reportar-problema.html">Reportar</a>
     </div>
 
     <div class="reporte">
-      <span>Disponibilidad</span>
-      <a class="boton-mini" href="#">Horarios</a>
+      <span>Galería del espacio</span>
+      <a class="boton-mini" href="galeria.html">Ver fotos</a>
     </div>
 
   </main>
+  <script>
+    const seleccionado = JSON.parse(sessionStorage.getItem('ucaSpaceSeleccionado') || 'null');
+    const codigoActual = seleccionado?.codigo || 'Mesa B5';
+    const zonaActual = seleccionado?.zona || 'Biblioteca';
+
+    if (seleccionado) {
+      document.getElementById('detalle-nombre').textContent = seleccionado.codigo.startsWith('Mesa') ? seleccionado.codigo : `Espacio ${seleccionado.codigo}`;
+      document.getElementById('detalle-ubicacion').textContent = zonaActual;
+      if (seleccionado.capacidad) document.getElementById('detalle-capacidad').textContent = seleccionado.capacidad;
+      if (seleccionado.material) document.getElementById('detalle-material').textContent = seleccionado.material;
+      if (seleccionado.ambiente) document.getElementById('detalle-ambiente').textContent = seleccionado.ambiente;
+      if (seleccionado.foto) document.getElementById('detalle-foto').src = seleccionado.foto;
+      const estadoEl = document.getElementById('detalle-estado');
+      if (seleccionado.estado && seleccionado.estado !== 'Libre') {
+        estadoEl.textContent = seleccionado.estado;
+        estadoEl.classList.replace('estado--libre', 'estado--ocupado');
+      }
+    }
+
+    // Favoritos en localStorage
+    const btnFav = document.getElementById('btn-favorito');
+    function cargarFavoritos() {
+      return JSON.parse(localStorage.getItem('uca_space_favoritos') || '[]');
+    }
+    function actualizarBtnFavorito() {
+      const favs = cargarFavoritos();
+      const esFav = favs.includes(codigoActual);
+      btnFav.classList.toggle('activo', esFav);
+      btnFav.setAttribute('aria-pressed', String(esFav));
+      btnFav.textContent = esFav ? '★ Guardado' : '☆ Guardar';
+    }
+    btnFav.addEventListener('click', () => {
+      let favs = cargarFavoritos();
+      if (favs.includes(codigoActual)) {
+        favs = favs.filter((f) => f !== codigoActual);
+      } else {
+        favs.push(codigoActual);
+      }
+      localStorage.setItem('uca_space_favoritos', JSON.stringify(favs));
+      actualizarBtnFavorito();
+    });
+    actualizarBtnFavorito();
+
+    // Guardar asiento ocupado en localStorage al presionar "Me siento aquí"
+    const btnAqui = document.getElementById('boton-aqui');
+    const asientoGuardado = JSON.parse(localStorage.getItem('uca_space_asiento_actual') || 'null');
+    if (asientoGuardado && asientoGuardado.codigo === codigoActual) {
+      const estadoEl = document.getElementById('detalle-estado');
+      estadoEl.textContent = 'Ocupado';
+      estadoEl.classList.replace('estado--libre', 'estado--ocupado');
+      btnAqui.textContent = 'Ya estás sentado aquí';
+      btnAqui.disabled = true;
+    }
+    btnAqui.addEventListener('click', () => {
+      localStorage.setItem('uca_space_asiento_actual', JSON.stringify({
+        codigo: codigoActual,
+        zona: zonaActual
+      }));
+    });
+  </script>
   <script src="../js/main.js"></script>
 </body>
 </html>

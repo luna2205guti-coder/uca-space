@@ -254,7 +254,7 @@
   <main class="app-como-llegar">
     <!-- Encabezado -->
     <header class="cabecera-ruta">
-      <button type="button" id="btn-regresar" class="btn-regresar" aria-label="Regresar">
+      <button type="button" id="btn-regresar" class="btn-regresar" aria-label="Regresar" onclick="window.location.href='detallesde-espacio.html'">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
@@ -409,13 +409,13 @@
         </g>
 
         <g>
-          <circle cx="232" cy="130" r="11" fill="#15803d" stroke="#ffffff" stroke-width="2.2" />
+          <circle cx="232" cy="130" r="11" fill="#15803d" stroke="#ffffff" stroke-width="2.2" style="cursor: pointer;" onclick="window.location.href='detallesde-espacio.html'" />
           <text x="232" y="133.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">B5</text>
         </g>
       </svg>
 
       <!-- Etiqueta flotante del destino -->
-      <div class="etiqueta-mesa-libre">Mesa B5 · Libre</div>
+      <div class="etiqueta-mesa-libre" style="cursor: pointer;" onclick="window.location.href='detallesde-espacio.html'">Mesa B5 · Libre</div>
 
       <!-- Leyenda del mapa -->
       <div class="leyenda-mapa" aria-label="Leyenda del mapa">
@@ -471,7 +471,7 @@
         if (window.history.length > 1) {
           window.history.back();
         } else {
-          window.location.href = 'mapa.html';
+          window.location.href = 'detallesde-espacio.html';
         }
       });
 

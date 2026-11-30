@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnRegresar = document.getElementById('btn-regresar');
 
   btnRegresar.addEventListener('click', () => {
-    window.location.href = origenAnterior;
+    window.location.href = 'perfil.html';
   });
 
   const infoDocumentos = {

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -376,14 +376,18 @@
     </header>
 
     <!-- Filtros y Mapa -->
-    <div class="barra-acciones">
-      <select id="filtro-estado" class="btn-filtro-select" aria-label="Filtros de disponibilidad">
-        <option value="todos">Filtros</option>
+    <div class="barra-acciones" style="flex-wrap: wrap; gap: 8px;">
+      <a href="filtrar.html" class="btn-mapa-pill" style="text-decoration: none;">Filtros</a>
+      <a href="filtros-avanzados.html" class="btn-mapa-pill" style="text-decoration: none;">Filtros avanzados</a>
+      <a href="quenecesita-saber.html" class="btn-mapa-pill" style="text-decoration: none;">Buscar actividad</a>
+      <button type="button" id="btn-ir-mapa" class="btn-mapa-pill">Mapa</button>
+    </div>
+    <div>
+      <select id="filtro-estado" class="btn-filtro-select" aria-label="Filtros rápidos" style="width: 100%;">
+        <option value="todos">Todos los estados</option>
         <option value="Libre">Solo libres</option>
         <option value="cerca">Más cercanos (≤ 150 m)</option>
       </select>
-
-      <button type="button" id="btn-ir-mapa" class="btn-mapa-pill">Mapa</button>
     </div>
 
     <!-- Píldoras de zonas -->
@@ -454,56 +458,56 @@
         estado: 'Libre',
         zona: 'Bosque',
         distancia: 145,
-        fotos: ['../img/m1-1.jpg', '../img/m1-2.jpg', '../img/m1-3.jpg']
+        fotos: ['../img/foto-bosque2.jpg', '../img/foto-bosque3.jpg']
       },
       {
         codigo: 'M7',
         estado: 'Libre',
         zona: 'Bosque',
         distancia: 151,
-        fotos: ['../img/m7-1.jpg', '../img/m7-2.jpg', '../img/m7-3.jpg']
+        fotos: ['../img/foto-bosque4.jpg', '../img/foto-bosque5.jpg']
       },
       {
         codigo: 'B5',
         estado: 'Libre',
         zona: 'Biblioteca',
         distancia: 152,
-        fotos: ['../img/b5-1.jpg', '../img/b5-2.jpg', '../img/b5-3.jpg']
+        fotos: ['../img/foto-inicioucaspace.jpg', '../img/imagen-filtrarespacios.jpeg']
       },
       {
         codigo: 'M2',
         estado: 'Libre',
         zona: 'Bosque',
         distancia: 154,
-        fotos: ['../img/m2-1.jpg', '../img/m2-2.jpg', '../img/m2-3.jpg']
+        fotos: ['../img/foto-bosque6.jpg', '../img/foto-bosque1.jpg']
       },
       {
         codigo: 'CR1',
         estado: 'Libre',
         zona: 'CRAI',
         distancia: 95,
-        fotos: ['../img/cr1-1.jpg', '../img/cr1-2.jpg']
+        fotos: ['../img/mapa-nivel1.png', '../img/mapa-nivel2.png']
       },
       {
         codigo: 'CR2',
         estado: 'Libre',
         zona: 'CRAI',
         distancia: 110,
-        fotos: ['../img/cr2-1.jpg', '../img/cr2-2.jpg']
+        fotos: ['../img/mapa-nivel2.png', '../img/mapa-nivel3.png']
       },
       {
         codigo: 'CF1',
         estado: 'Libre',
         zona: 'Cafetería',
         distancia: 85,
-        fotos: ['../img/cf1-1.jpg', '../img/cf1-2.jpg']
+        fotos: ['../img/imagen-filtrarespacios.jpeg', '../img/foto-inicioucaspace.jpg']
       },
       {
         codigo: 'CF2',
         estado: 'Libre',
         zona: 'Cafetería',
         distancia: 105,
-        fotos: ['../img/cf2-1.jpg', '../img/cf2-2.jpg']
+        fotos: ['../img/foto-inicioucaspace.jpg', '../img/foto-bosque3.jpg']
       }
     ];
 
@@ -535,7 +539,7 @@
 
     const RUTAS_RESULTADOS = {
       volver: 'pantalla-inicio.html',
-      mapa: null
+      mapa: 'mapadel-campus.html'
     };
 
     function actualizarFotoDetalle() {
@@ -606,21 +610,36 @@
       }
 
       filtrados.forEach((espacio) => {
-        const card = document.createElement('button');
-        card.type = 'button';
+        const card = document.createElement('div');
         card.className = 'tarjeta-espacio-item';
-        card.setAttribute('aria-label', `Ver imágenes de ${espacio.codigo} en ${espacio.zona}`);
         card.innerHTML = `
-          <div class="info-espacio">
+          <div class="info-espacio" style="cursor: pointer;">
             <h2 class="codigo-mesa">${espacio.codigo}</h2>
             <span class="badge-estado ${espacio.estado !== 'Libre' ? 'ocupado' : ''}">${espacio.estado}</span>
             <p class="meta-espacio">${espacio.zona} · ${espacio.distancia} m</p>
           </div>
-          <span class="indicador-ver-fotos">
-            Ver fotos (${espacio.fotos.length})
-          </span>
+          <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+            <button type="button" class="indicador-ver-fotos btn-ver-detalle" style="background: #0f2a5c; color: #fff; border: none; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;">
+              Detalle →
+            </button>
+            <button type="button" class="indicador-ver-fotos btn-ver-fotos-espacio" style="background: transparent; border: none; cursor: pointer;">
+              Ver fotos (${espacio.fotos.length})
+            </button>
+          </div>
         `;
-        card.addEventListener('click', () => abrirDetalleEspacio(espacio));
+        const irADetalle = () => {
+          sessionStorage.setItem('ucaSpaceSeleccionado', JSON.stringify({
+            codigo: espacio.codigo,
+            estado: espacio.estado,
+            zona: espacio.zona,
+            distancia: espacio.distancia,
+            foto: espacio.fotos[0] || '../img/foto-bosque1.jpg'
+          }));
+          window.location.href = 'detallesde-espacio.html';
+        };
+        card.querySelector('.info-espacio').addEventListener('click', irADetalle);
+        card.querySelector('.btn-ver-detalle').addEventListener('click', irADetalle);
+        card.querySelector('.btn-ver-fotos-espacio').addEventListener('click', () => abrirDetalleEspacio(espacio));
         listaEl.appendChild(card);
       });
     }
@@ -660,13 +679,25 @@
           zonaActiva = zona;
           pill.classList.add('activa');
         }
-        renderEspacios();
+        const zonaInicial = sessionStorage.getItem('ucaSpaceZona');
+    if (zonaInicial) {
+      zonaActiva = zonaInicial;
+      sessionStorage.removeItem('ucaSpaceZona');
+      pillsZona.forEach((p) => p.classList.toggle('activa', p.dataset.zona === zonaActiva));
+    }
+    renderEspacios();
       });
     });
 
     filtroEl.addEventListener('change', () => {
       filtroEstado = filtroEl.value;
-      renderEspacios();
+      const zonaInicial = sessionStorage.getItem('ucaSpaceZona');
+    if (zonaInicial) {
+      zonaActiva = zonaInicial;
+      sessionStorage.removeItem('ucaSpaceZona');
+      pillsZona.forEach((p) => p.classList.toggle('activa', p.dataset.zona === zonaActiva));
+    }
+    renderEspacios();
     });
 
     btnRegresar.addEventListener('click', () => {
@@ -677,6 +708,12 @@
     filtroEstado = 'todos';
     filtroEl.value = 'todos';
     pillsZona.forEach((p) => p.classList.remove('activa'));
+    const zonaInicial = sessionStorage.getItem('ucaSpaceZona');
+    if (zonaInicial) {
+      zonaActiva = zonaInicial;
+      sessionStorage.removeItem('ucaSpaceZona');
+      pillsZona.forEach((p) => p.classList.toggle('activa', p.dataset.zona === zonaActiva));
+    }
     renderEspacios();
     return;
   }
@@ -695,6 +732,12 @@
       }
     });
 
+    const zonaInicial = sessionStorage.getItem('ucaSpaceZona');
+    if (zonaInicial) {
+      zonaActiva = zonaInicial;
+      sessionStorage.removeItem('ucaSpaceZona');
+      pillsZona.forEach((p) => p.classList.toggle('activa', p.dataset.zona === zonaActiva));
+    }
     renderEspacios();
   </script>
 </body>

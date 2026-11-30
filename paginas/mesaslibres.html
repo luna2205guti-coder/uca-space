@@ -228,7 +228,7 @@
 <body>
   <main class="pantalla-tarjeta">
     <section class="tarjeta-espacio" aria-label="Mesas libres en tiempo real">
-      <div class="marco-foto">
+      <div class="marco-foto"><img src="../img/foto-bosque1.jpg" alt="Mesas libres en el campus UCA">
         </div>
 
       <div class="panel-inferior">
@@ -332,7 +332,7 @@
       });
     }
 
-    btnAbrir.addEventListener('click', () => {
+    btnAbrir.addEventListener('click', () => { window.location.href = 'reportes.html'; return;
       indiceActual = 0;
       renderMiniaturas();
       actualizarVisor();
