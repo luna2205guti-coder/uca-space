@@ -1,0 +1,243 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+  background: #e9eef8;
+  display: flex;
+  justify-content: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0f2447;
+}
+
+.app-como-llegar {
+  width: 100%;
+  max-width: 412px;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #f5f7fd 0%, #eef2fc 58%, #d7e2fb 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 28px;
+}
+
+/* Cabecera */
+.cabecera-ruta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0 14px;
+}
+
+.btn-regresar {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #10254a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn-regresar:hover {
+  background: rgba(16, 37, 74, 0.08);
+}
+
+.btn-regresar:active {
+  transform: scale(0.95);
+}
+
+.titulo-pantalla {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #10254a;
+  letter-spacing: -0.015em;
+}
+
+/* Contenedor del mapa */
+.marco-mapa {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.04 / 1;
+  background: #77d429;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.mapa-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Etiqueta flotante "Mesa B5 · Libre" */
+.etiqueta-mesa-libre {
+  position: absolute;
+  top: 30%;
+  right: 11.5%;
+  background: #ffffff;
+  color: #0e2446;
+  border: 1.6px solid #2b6cb0;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(15, 36, 71, 0.14);
+  z-index: 3;
+}
+
+.etiqueta-mesa-libre::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -13px;
+  transform: translateY(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #63b3ed;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Leyenda inferior izquierda sobre el mapa */
+.leyenda-mapa {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 4px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #1f2937;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  z-index: 3;
+}
+
+.leyenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.punto-leyenda {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.punto-tu {
+  background: #2563eb;
+}
+
+.punto-mesa {
+  background: #15803d;
+}
+
+/* Información de destino */
+.bloque-destino {
+  margin-top: 16px;
+}
+
+.titulo-destino {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #10254a;
+}
+
+.barra-resumen-ruta {
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid #dce4f5;
+  border-radius: 12px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 6px rgba(16, 37, 74, 0.03);
+}
+
+.etiqueta-esquema {
+  font-size: 13px;
+  font-weight: 500;
+  color: #7c879b;
+}
+
+.distancia-tiempo {
+  font-size: 13px;
+  font-weight: 800;
+  color: #10254a;
+  white-space: nowrap;
+}
+
+/* Botón principal */
+.btn-toggle-indicaciones {
+  margin-top: 14px;
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 18px;
+  background: #3d5284;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-toggle-indicaciones:hover {
+  background: #2d406e;
+}
+
+.btn-toggle-indicaciones:active {
+  transform: scale(0.99);
+}
+
+/* Lista de pasos */
+.panel-indicaciones {
+  margin-top: 14px;
+  transition: opacity 0.18s ease;
+}
+
+.panel-indicaciones.oculto {
+  display: none;
+}
+
+.lista-pasos {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #36455f;
+  line-height: 1.38;
+}
+
+.nota-aproximada {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #7a869a;
+  line-height: 1.35;
+}

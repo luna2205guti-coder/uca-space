@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta del Campus - UCA Space</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background: #e3e7f7;
+      display: flex;
+      justify-content: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #132852;
+    }
+
+    .pantalla-ruta-campus {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background: linear-gradient(155deg, #e1dcfb 0%, #dbe4fc 48%, #a6c4f8 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px 20px 28px;
+      gap: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Marco translúcido superior para la foto del espacio */
+    .marco-imagen-campus {
+      width: 100%;
+      padding: 12px;
+      border-radius: 36px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 26px rgba(19, 40, 82, 0.06);
+    }
+
+    .contenedor-foto-campus {
+      width: 100%;
+      aspect-ratio: 1 / 1.04;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #cbd6f0;
+      position: relative;
+    }
+
+    .foto-campus {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Tarjeta inferior translúcida */
+    .tarjeta-accion-ruta {
+      width: 100%;
+      min-height: 225px;
+      border-radius: 34px 34px 16px 16px;
+      padding: 36px 26px 26px;
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(255, 255, 255, 0.14) 65%,
+        rgba(155, 189, 248, 0.28) 100%
+      );
+      border: 1.5px solid rgba(255, 255, 255, 0.68);
+      box-shadow: 0 12px 28px rgba(16, 38, 82, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .titulo-ruta-campus {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: #132852;
+      max-width: 240px;
+    }
+
+    .pie-tarjeta-ruta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .btn-siguiente-ruta {
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: #132852;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(19, 40, 82, 0.24);
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-siguiente-ruta:hover {
+      background: #1b3870;
+      transform: translateY(-1px);
+    }
+
+    .btn-siguiente-ruta:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <main class="pantalla-ruta-campus">
+    <section class="marco-imagen-campus" aria-label="Vista del espacio en el campus">
+      <div class="contenedor-foto-campus">
+        <img
+          id="img-espacio-campus"
+          src="../img/espacio-campus.jpg"
+          data-fallbacks='["img/espacio-campus.jpg","./espacio-campus.jpg","../imagenes/espacio-campus.jpg","imagenes/espacio-campus.jpg"]'
+          alt="Área de descanso y cafetería dentro del campus UCA"
+          class="foto-campus"
+        >
+      </div>
+    </section>
+
+    <section class="tarjeta-accion-ruta" aria-labelledby="titulo-ruta">
+      <h1 id="titulo-ruta" class="titulo-ruta-campus">
+        Ruta a pie dentro del campus
+      </h1>
+
+      <div class="pie-tarjeta-ruta">
+        <button
+          type="button"
+          id="btn-iniciar-ruta"
+          class="btn-siguiente-ruta"
+          aria-label="Continuar a la ruta a pie dentro del campus"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const imgEspacio = document.getElementById('img-espacio-campus');
+      const btnIniciarRuta = document.getElementById('btn-iniciar-ruta');
+
+      // Respaldo automático de rutas por si la imagen está en otra carpeta
+      if (imgEspacio) {
+        imgEspacio.addEventListener('error', () => {
+          const fallbacks = JSON.parse(imgEspacio.dataset.fallbacks || '[]');
+          const indiceActual = Number(imgEspacio.dataset.idx || 0);
+
+          if (indiceActual < fallbacks.length) {
+            imgEspacio.dataset.idx = String(indiceActual + 1);
+            imgEspacio.src = fallbacks[indiceActual];
+          }
+        });
+      }
+
+      // Redirección al hacer clic en el botón de flecha
+      if (btnIniciarRuta) {
+        btnIniciarRuta.addEventListener('click', () => {
+          sessionStorage.setItem('origenNavegacion', 'rutadelcampus.html');
+          window.location.href = 'como-llegar.html';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
